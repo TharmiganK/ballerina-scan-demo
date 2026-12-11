@@ -26,6 +26,9 @@ jobs:
 
       - id: scan
         uses: ballerina-platform/scan-ballerina@585de04c4d62d4b7c8cb9379cf2d600736adab4a # v1.0.0-alpha.1
+        env:
+          # bal scan 1.x is only on Ballerina DEV Central during the alpha.
+          BALLERINA_DEV_CENTRAL: 'true'
         with:
           ballerina-version: 2201.14.1
           # SonarQube does not support workspaces yet, so the members are listed instead of the ballerina workspace.
