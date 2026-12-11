@@ -19,6 +19,9 @@ jobs:
       security-events: write
       actions: read
       packages: read
+    env:
+      # bal scan 1.x is only on Ballerina DEV Central during the alpha.
+      BALLERINA_DEV_CENTRAL: 'true'
     steps:
       - uses: actions/checkout@v7
         with:
@@ -26,19 +29,34 @@ jobs:
 
       - id: scan
         uses: ballerina-platform/scan-ballerina@585de04c4d62d4b7c8cb9379cf2d600736adab4a # v1.0.0-alpha.1
-        env:
-          # bal scan 1.x is only on Ballerina DEV Central during the alpha.
-          BALLERINA_DEV_CENTRAL: 'true'
         with:
           ballerina-version: 2201.14.1
-          # SonarQube does not support workspaces yet, so the members are listed instead of the ballerina workspace.
+          paths: ballerina
+          platforms: github-code-scanning
+          annotations: true
+          artifacts: true
+          fail-on-severity: high
+          # The gate counts every finding, not only new ones, so it ratchets on the high findings main already has.
+          fail-on-count: 11
+
+      # SonarQube does not support workspaces, and bal scan finds the workspace from a member directory, so the
+      # workspace manifest is removed from this checkout to scan each member as a standalone package.
+      - name: Detach the members from the workspace
+        if: ${{ !cancelled() }}
+        run: rm ballerina/Ballerina.toml
+
+      - id: sonarqube
+        if: ${{ !cancelled() }}
+        uses: ballerina-platform/scan-ballerina@585de04c4d62d4b7c8cb9379cf2d600736adab4a # v1.0.0-alpha.1
+        with:
+          ballerina-version: 2201.14.1
           paths: |
             ballerina/order_api
             ballerina/webhook_relay
             ballerina/document_store
             ballerina/auth_service
             ballerina/backup_job
-          platforms: github-code-scanning,sonarqube
+          platforms: sonarqube
           platform-config: |
             sonarqube:
               host-url: '${{ vars.SONAR_HOST_URL }}'
@@ -54,8 +72,4 @@ jobs:
                   project-key: scan-demo-auth-service
                 - path: ballerina/backup_job
                   project-key: scan-demo-backup-job
-          annotations: true
-          artifacts: true
-          fail-on-severity: high
-          # The gate counts every finding, not only new ones, so it ratchets on the high findings main already has.
-          fail-on-count: 11
+          annotations: false
