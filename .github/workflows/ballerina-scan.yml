@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -17,17 +18,41 @@ jobs:
       contents: read
       security-events: write
       actions: read
+      packages: read
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - id: scan
-        uses: CharanaManawathilake/scan-ballerina@e477f3832d9d9124e14bfc468d9b1158b109958e # main
+        uses: ballerina-platform/scan-ballerina@585de04c4d62d4b7c8cb9379cf2d600736adab4a # v1.0.0-alpha.1
         with:
           ballerina-version: 2201.14.1
-          paths: ballerina
-          platforms: github-code-scanning
+          # SonarQube does not support workspaces yet, so the members are listed instead of the ballerina workspace.
+          paths: |
+            ballerina/order_api
+            ballerina/webhook_relay
+            ballerina/document_store
+            ballerina/auth_service
+            ballerina/backup_job
+          platforms: github-code-scanning,sonarqube
+          platform-config: |
+            sonarqube:
+              host-url: '${{ vars.SONAR_HOST_URL }}'
+              token: '${{ secrets.SONAR_TOKEN }}'
+              packages:
+                - path: ballerina/order_api
+                  project-key: scan-demo-order-api
+                - path: ballerina/webhook_relay
+                  project-key: scan-demo-webhook-relay
+                - path: ballerina/document_store
+                  project-key: scan-demo-document-store
+                - path: ballerina/auth_service
+                  project-key: scan-demo-auth-service
+                - path: ballerina/backup_job
+                  project-key: scan-demo-backup-job
           annotations: true
           artifacts: true
           fail-on-severity: high
           # The gate counts every finding, not only new ones, so it ratchets on the high findings main already has.
-          max-findings: 10
+          fail-on-count: 11
