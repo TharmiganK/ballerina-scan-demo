@@ -59,7 +59,7 @@ public class OrdersController {
     @GetMapping("/{id}/tracking/{carrier}")
     public String trackShipment(@PathVariable String id, @PathVariable String carrier) {
         return carrierGateway.get()
-                .uri(carrierGatewayUrl + "/carriers/" + carrier + "/shipments/" + id)
+                .uri(carrierGatewayUrl + "/carriers/" + carrier + "/parcels/" + id)
                 .retrieve()
                 .body(String.class);
     }

@@ -34,8 +34,8 @@ def register():
 def register_service_account():
     credentials = request.get_json()
     # Vulnerable: ballerina/crypto:2 (CWE-916) - service account secrets get the same fast work factor of 4.
-    secret_hash = bcrypt.hashpw(credentials["password"].encode(), bcrypt.gensalt(rounds=4))
-    _service_account_secrets[credentials["username"]] = secret_hash
+    account_secret_hash = bcrypt.hashpw(credentials["password"].encode(), bcrypt.gensalt(rounds=4))
+    _service_account_secrets[credentials["username"]] = account_secret_hash
     return "", 201
 
 

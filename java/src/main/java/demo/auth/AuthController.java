@@ -58,8 +58,8 @@ public class AuthController {
     @PostMapping("/service-accounts")
     public ResponseEntity<Void> registerServiceAccount(@RequestBody Credentials credentials) {
         // Vulnerable: ballerina/crypto:2 (CWE-916) - service account secrets get the same fast work factor of 4.
-        String secretHash = new BCryptPasswordEncoder(4).encode(credentials.password());
-        serviceAccountSecrets.put(credentials.username(), secretHash);
+        String accountSecretHash = new BCryptPasswordEncoder(4).encode(credentials.password());
+        serviceAccountSecrets.put(credentials.username(), accountSecretHash);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 

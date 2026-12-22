@@ -43,9 +43,9 @@ service /auth on new http:Listener(9093) {
 
     resource function post service\-accounts(Credentials credentials) returns http:Created|error {
         // Vulnerable: ballerina/crypto:2 - service account secrets get the same fast work factor of 4.
-        string secretHash = check crypto:hashBcrypt(credentials.password, 4);
+        string accountSecretHash = check crypto:hashBcrypt(credentials.password, 4);
         lock {
-            serviceAccountSecrets[credentials.username] = secretHash;
+            serviceAccountSecrets[credentials.username] = accountSecretHash;
         }
         return http:CREATED;
     }

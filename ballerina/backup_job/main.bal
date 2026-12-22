@@ -15,7 +15,7 @@ public function main(string... args) returns error? {
     reportResult(args[0], exitCode, true);
 
     // Vulnerable: ballerina/os:1 - the database name from the command line goes straight into tar's arguments.
-    os:Process archive = check os:exec({value: "tar", arguments: ["-czf", "backup.tgz", args[0]]});
+    os:Process archive = check os:exec({value: "tar", arguments: ["-czf", "dump-archive.tgz", args[0]]});
     _ = check archive.waitForExit();
 }
 

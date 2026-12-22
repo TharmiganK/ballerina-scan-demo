@@ -107,7 +107,7 @@ func checkout(w http.ResponseWriter, r *http.Request) {
 
 // Vulnerable: ballerina/http:3 (CWE-918) - the caller picks the carrier path the gateway calls (SSRF).
 func trackShipment(w http.ResponseWriter, r *http.Request) {
-	resp, err := http.Get(carrierGatewayURL + "/carriers/" + r.PathValue("carrier") + "/shipments/" + r.PathValue("id"))
+	resp, err := http.Get(carrierGatewayURL + "/carriers/" + r.PathValue("carrier") + "/parcels/" + r.PathValue("id"))
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadGateway)
 		return

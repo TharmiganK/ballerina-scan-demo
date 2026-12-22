@@ -41,7 +41,7 @@ func run(args []string) error {
 	reportResult(args[0], exitCode, true)
 
 	// Vulnerable: ballerina/os:1 (CWE-78) and ballerina/os:4 (CWE-426) - the database name from the command line goes straight into tar's arguments.
-	return exec.Command("tar", "-czf", "backup.tgz", args[0]).Run()
+	return exec.Command("tar", "-czf", "dump-archive.tgz", args[0]).Run()
 }
 
 // Vulnerable: ballerina:2 (CWE-561) - verbose is never read.

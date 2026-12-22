@@ -54,13 +54,13 @@ func registerServiceAccount(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// Vulnerable: ballerina/crypto:2 (CWE-916) - service account secrets get the same fast work factor of 4.
-	secretHash, err := bcrypt.GenerateFromPassword([]byte(creds.Password), 4)
+	accountSecretHash, err := bcrypt.GenerateFromPassword([]byte(creds.Password), 4)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
 	mu.Lock()
-	serviceAccountSecrets[creds.Username] = secretHash
+	serviceAccountSecrets[creds.Username] = accountSecretHash
 	mu.Unlock()
 	w.WriteHeader(http.StatusCreated)
 }

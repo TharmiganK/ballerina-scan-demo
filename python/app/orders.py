@@ -45,7 +45,7 @@ def create_order():
 @orders.get("/<order_id>/tracking/<carrier>")
 def track_shipment(order_id: str, carrier: str):
     # Vulnerable: ballerina/http:3 (CWE-918) - the caller picks the carrier path the gateway calls (SSRF).
-    tracking = requests.get(f"{CARRIER_GATEWAY_URL}/carriers/{carrier}/shipments/{order_id}", timeout=10)
+    tracking = requests.get(f"{CARRIER_GATEWAY_URL}/carriers/{carrier}/parcels/{order_id}", timeout=10)
     return tracking.json()
 
 

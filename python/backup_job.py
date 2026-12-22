@@ -16,7 +16,7 @@ def main(args: list[str]) -> int:
     report_result(args[0], dump.returncode, True)
 
     # Vulnerable: ballerina/os:1 (CWE-88) and ballerina/os:4 (CWE-426) - the database name from the command line goes straight into tar's arguments.
-    archive = subprocess.run(["tar", "-czf", "backup.tgz", args[0]])
+    archive = subprocess.run(["tar", "-czf", "dump-archive.tgz", args[0]])
     return dump.returncode or archive.returncode
 
 

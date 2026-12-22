@@ -65,7 +65,7 @@ service /orders on new http:Listener(port) {
     // Vulnerable: ballerina/http:3 - the caller picks the carrier path the gateway calls (SSRF).
     resource function get [string id]/tracking/[string carrier]() returns json|error {
         http:Client gateway = check new (carrierGatewayUrl);
-        json tracking = check gateway->/carriers/[carrier]/shipments/[id];
+        json tracking = check gateway->/carriers/[carrier]/parcels/[id];
         return tracking;
     }
 
