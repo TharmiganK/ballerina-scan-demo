@@ -18,6 +18,8 @@ jobs:
       security-events: write
       actions: read
     steps:
-      - uses: PyCQA/bandit-action@v1.0.1
+      # v1.0.1 hard-codes Python 3.9, which the Ubuntu 26.04 runners do not have; no release has python-version yet.
+      - uses: PyCQA/bandit-action@7687045480d3dbf7659af4006b10f779a0671e15 # main
         with:
+          python-version: '3.13'
           targets: python
