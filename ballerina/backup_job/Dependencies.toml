@@ -10,7 +10,7 @@ distribution-version = "2201.14.1"
 [[package]]
 org = "ballerina"
 name = "io"
-version = "1.8.3"
+version = "1.8.4"
 dependencies = [
 	{org = "ballerina", name = "jballerina.java"},
 	{org = "ballerina", name = "lang.value"}
@@ -35,7 +35,7 @@ dependencies = [
 [[package]]
 org = "ballerina"
 name = "os"
-version = "1.10.3"
+version = "1.10.4"
 dependencies = [
 	{org = "ballerina", name = "io"},
 	{org = "ballerina", name = "jballerina.java"}
