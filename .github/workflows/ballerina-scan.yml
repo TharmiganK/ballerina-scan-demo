@@ -28,13 +28,13 @@ jobs:
         with:
           version: 2201.14.1
 
-      # Dependencies.toml locks library versions with scan rule metadata that are only on staging Central so far.
-      # bal scan resolves from Ballerina Central, so a build against staging Central puts them in the local repository first.
-      - name: Pull the locked libraries from staging Central
+      # Library versions with scan rule metadata are only on staging Central so far, and bal scan resolves from
+      # Ballerina Central, so a build against staging Central locks them and puts them in the local repository first.
+      - name: Lock the libraries from staging Central
         working-directory: ballerina
         env:
           BALLERINA_STAGE_CENTRAL: 'true'
-        run: bal build --sticky
+        run: bal build
 
       - id: scan
         uses: ballerina-platform/scan-ballerina@6600fdefaf2c64815cb15d8ee87e7dd5b42fe949 # v1.0.0-beta.1
